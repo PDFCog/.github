@@ -27,7 +27,7 @@ curl https://pdfcog.com/api/v1/read -F file=@document.pdf
 
 | Repo | What it is |
 |---|---|
-| [**invoice-kit**](https://github.com/PDFCog/invoice-kit) | TypeScript library for e-invoices: write, read and check Factur-X, ZUGFeRD and XRechnung. `npm install invoice-kit` |
+| [**invoice-kit**](https://github.com/PDFCog/invoice-kit) | TypeScript library for e-invoices: write, read and check Factur-X, ZUGFeRD and XRechnung. `npm install @pdfcog/invoice-kit` |
 | [**agent-toolkit**](https://github.com/PDFCog/agent-toolkit) | Everything an AI agent needs to use PDFCog: MCP configuration, skills, the Python client and CLI, LangChain and LlamaIndex tools, tool definitions and recipes. |
 | [**invoice-benchmark**](https://github.com/PDFCog/invoice-benchmark) | How we test the invoice reader: generators, a scorer, 286 published invoices by link, and every miss. |
 
