@@ -42,7 +42,7 @@ curl https://pdfcog.com/api/v1/read -F file=@document.pdf
 ```python
 from pdfcog import PDFCog
 
-invoice = PDFCog().run(
+invoice = PDFCog().run(          # reads PDFCOG_API_KEY; a free key takes a minute
     "parse-document",
     url="https://pdfcog.com/samples/invoices/eu-invoice.pdf",
     templateId="invoice",
