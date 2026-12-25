@@ -11,6 +11,7 @@
 [![Website](https://img.shields.io/badge/pdfcog.com-black?logo=googlechrome&logoColor=white)](https://pdfcog.com)
 [![Docs](https://img.shields.io/badge/docs-pdfcog.com%2Fdocs-blue)](https://pdfcog.com/docs/)
 [![npm](https://img.shields.io/npm/v/%40pdfcog%2Finvoice-kit?label=%40pdfcog%2Finvoice-kit&color=cb3837&logo=npm)](https://www.npmjs.com/package/@pdfcog/invoice-kit)
+[![npm](https://img.shields.io/npm/v/upload-guard?label=upload-guard&color=cb3837&logo=npm)](https://www.npmjs.com/package/upload-guard)
 [![PyPI](https://img.shields.io/pypi/v/pdfcog?label=pdfcog&logo=pypi&logoColor=white)](https://pypi.org/project/pdfcog/)
 [![npm](https://img.shields.io/npm/v/upload-guard?label=upload-guard&color=cb3837&logo=npm)](https://www.npmjs.com/package/upload-guard)
 [![n8n node](https://img.shields.io/npm/v/n8n-nodes-pdfcog?label=n8n%20node)](https://www.npmjs.com/package/n8n-nodes-pdfcog)
@@ -35,6 +36,7 @@ curl https://pdfcog.com/api/v1/read -F file=@document.pdf
 | Project | What it is | Start here |
 |---|---|---|
 | [**invoice-kit**](https://github.com/PDFCog/invoice-kit) | E-invoices for TypeScript. Write, read and check Factur-X, ZUGFeRD and XRechnung, offline, with two small dependencies. Tested against Mustang, KoSIT and veraPDF. | `npm install @pdfcog/invoice-kit` |
+| [**upload-guard**](https://github.com/PDFCog/upload-guard) | Check an uploaded Excel, Word, PowerPoint, PDF or CSV file before your parser opens it. Finds zip bombs, macros, unsafe links and PDF scripts. Rust and WebAssembly, no dependencies. | `npm install upload-guard` |
 | [**agent-toolkit**](https://github.com/PDFCog/agent-toolkit) | Everything an AI agent needs to work with PDFs: MCP configuration, agent skills, the Python client and CLI, LangChain and LlamaIndex tools, and JSON tool definitions. | `pip install pdfcog` |
 | [**upload-guard**](https://github.com/PDFCog/upload-guard) | Checks an uploaded Excel, Word, PowerPoint, PDF or CSV file before your parser opens it: zip bombs, macros, scripts and dangerous formulas. Rust core in one small WebAssembly file, no dependencies. | `npm install upload-guard` |
 | [**invoice-benchmark**](https://github.com/PDFCog/invoice-benchmark) | An open test for invoice readers: generators, a scorer and 286 published invoices by link. Our own results are in it, with every miss. | `python3 generate.py` |
@@ -65,6 +67,18 @@ import { check, writeCii } from "@pdfcog/invoice-kit";
 const issues = check(invoice);                      // every broken EN 16931 rule, by its official id
 const xml = writeCii(invoice, "xrechnung");         // or "factur-x-en16931", "zugferd-en16931"
 ```
+
+## A safety check for uploads
+
+```js
+import { checkFile } from "upload-guard";
+
+const { safe, issues } = await checkFile("uploads/report.xlsx");
+// safe: false
+// issues: [{ code: "macro", severity: "block", message: "Contains macros", part: "xl/vbaProject.bin" }]
+```
+
+It runs in your own process, so the file is sent nowhere.
 
 ## Use PDFCog from
 
