@@ -12,6 +12,7 @@
 [![Docs](https://img.shields.io/badge/docs-pdfcog.com%2Fdocs-blue)](https://pdfcog.com/docs/)
 [![npm](https://img.shields.io/npm/v/%40pdfcog%2Finvoice-kit?label=%40pdfcog%2Finvoice-kit&color=cb3837&logo=npm)](https://www.npmjs.com/package/@pdfcog/invoice-kit)
 [![PyPI](https://img.shields.io/pypi/v/pdfcog?label=pdfcog&logo=pypi&logoColor=white)](https://pypi.org/project/pdfcog/)
+[![npm](https://img.shields.io/npm/v/upload-guard?label=upload-guard&color=cb3837&logo=npm)](https://www.npmjs.com/package/upload-guard)
 [![n8n node](https://img.shields.io/npm/v/n8n-nodes-pdfcog?label=n8n%20node)](https://www.npmjs.com/package/n8n-nodes-pdfcog)
 [![YouTube](https://img.shields.io/badge/YouTube-%40pdfcog-red?logo=youtube)](https://www.youtube.com/@pdfcog)
 
@@ -35,6 +36,7 @@ curl https://pdfcog.com/api/v1/read -F file=@document.pdf
 |---|---|---|
 | [**invoice-kit**](https://github.com/PDFCog/invoice-kit) | E-invoices for TypeScript. Write, read and check Factur-X, ZUGFeRD and XRechnung, offline, with two small dependencies. Tested against Mustang, KoSIT and veraPDF. | `npm install @pdfcog/invoice-kit` |
 | [**agent-toolkit**](https://github.com/PDFCog/agent-toolkit) | Everything an AI agent needs to work with PDFs: MCP configuration, agent skills, the Python client and CLI, LangChain and LlamaIndex tools, and JSON tool definitions. | `pip install pdfcog` |
+| [**upload-guard**](https://github.com/PDFCog/upload-guard) | Checks an uploaded Excel, Word, PowerPoint, PDF or CSV file before your parser opens it: zip bombs, macros, scripts and dangerous formulas. Rust core in one small WebAssembly file, no dependencies. | `npm install upload-guard` |
 | [**invoice-benchmark**](https://github.com/PDFCog/invoice-benchmark) | An open test for invoice readers: generators, a scorer and 286 published invoices by link. Our own results are in it, with every miss. | `python3 generate.py` |
 
 ## An invoice in, JSON out
@@ -73,6 +75,7 @@ const xml = writeCii(invoice, "xrechnung");         // or "factur-x-en16931", "z
 | **Python, LangChain, LlamaIndex** | `pip install pdfcog` ([guide](https://pdfcog.com/docs/python/)) |
 | **A terminal** | The `pdfcog` command, in the same package ([guide](https://pdfcog.com/docs/cli/)) |
 | **TypeScript** | `npm install @pdfcog/invoice-kit` for e-invoices ([repo](https://github.com/PDFCog/invoice-kit)) |
+| **Node, Bun, browsers, Workers** | `npm install upload-guard` to check uploads before parsing ([repo](https://github.com/PDFCog/upload-guard)) |
 | **n8n** | The [`n8n-nodes-pdfcog`](https://www.npmjs.com/package/n8n-nodes-pdfcog) community node |
 | **Any language** | REST API ([reference](https://pdfcog.com/api-reference/)) |
 
